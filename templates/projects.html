@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Loyihalar - Portfolio{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <h1 class="mb-4">Mening loyihalarim</h1>
+    <p class="lead mb-5">Quyida men yaratgan loyihalar ro'yxati keltirilgan.</p>
+    
+    <div class="row">
+        {% for project in projects %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card project-card h-100">
+                {% if project.image %}
+                <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                    <i class="fas fa-project-diagram fa-3x text-light"></i>
+                </div>
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ project.title }}</h5>
+                    <p class="card-text flex-grow-1">{{ project.description|truncatewords:30 }}</p>
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <i class="fas fa-code me-1"></i> {{ project.technologies }}
+                        </small>
+                    </div>
+                    {% if project.project_url or project.github_url %}
+                    <div class="mt-auto">
+                        {% if project.project_url %}
+                        <a href="{{ project.project_url }}" target="_blank" class="btn btn-sm btn-primary me-2">
+                            <i class="fas fa-external-link-alt me-1"></i> Loyiha
+                        </a>
+                        {% endif %}
+                        {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank" class="btn btn-sm btn-outline-dark">
+                            <i class="fab fa-github me-1"></i> GitHub
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center py-5">
+            <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
+            <h3>Hozircha loyihalar mavjud emas</h3>
+            <p class="text-muted">Tez orada yangi loyihalar qo'shiladi</p>
+            <a href="/" class="btn btn-primary mt-3">Bosh sahifaga qaytish</a>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <nav aria-label="Page navigation" class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Oldingi</a>
+            </li>
+            {% endif %}
+            
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endif %}
+            {% endfor %}
+            
+            {% if page_obj.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}">Keyingi</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+{% endblock %}

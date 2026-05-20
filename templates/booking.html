@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Loyiha bron qilish - Portfolio{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="mb-4">Loyiha uchun bron qilish</h1>
+            <p class="lead mb-5">
+                Quyidagi formani to'ldiring va men siz bilan tez orada bog'lanaman. 
+                Birgalikda ajoyib loyiha yaratamiz!
+            </p>
+            
+            <div class="bg-white p-4 rounded shadow-sm">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="full_name" class="form-label">To'liq ism *</label>
+                            <input type="text" name="full_name" class="form-control" id="full_name" required
+                                   placeholder="Ism Familiya">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="email" class="form-label">Email *</label>
+                            <input type="email" name="email" class="form-control" id="email" required
+                                   placeholder="email@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Telefon *</label>
+                        <input type="tel" name="phone" class="form-control" id="phone" required
+                               placeholder="+998 90 123 45 67">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="project_type" class="form-label">Loyiha turi *</label>
+                        <input type="text" name="project_type" class="form-control" id="project_type" required
+                               placeholder="Masalan: Veb sayt, Mobil ilova, CRM tizimi">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Loyiha tavsifi *</label>
+                        <textarea name="description" class="form-control" id="description" rows="4" required
+                                  placeholder="Loyihangiz haqida batafsil ma'lumot bering..."></textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="budget" class="form-label">Byudjet</label>
+                            <input type="text" name="budget" class="form-control" id="budget"
+                                   placeholder="Masalan: $1000, kelishiladi">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="deadline" class="form-label">Muddat</label>
+                            <input type="date" name="deadline" class="form-control" id="deadline">
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i> Xabarni yuborish
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                            <h5>Tez javob</h5>
+                            <p class="text-muted">Xabar yuborilgandan so'ng 24 soat ichida javob qaytaraman</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-lock fa-3x text-primary mb-3"></i>
+                            <h5>Maxfiylik</h5>
+                            <p class="text-muted">Barcha ma'lumotlaringiz maxfiy saqlanadi va uchinchi shaxslarga o'tkazilmaydi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
